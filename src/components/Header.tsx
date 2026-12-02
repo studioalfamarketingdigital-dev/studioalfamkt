@@ -1,52 +1,41 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import logoAlfa from "@/assets/logo-alfa.png";
 
-const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const links = [
+  { href: "/#inicio", label: "Início" },
+  { href: "/#solucoes", label: "Soluções" },
+  { href: "/#trabalhos", label: "Trabalhos" },
+  { href: "/#metodo", label: "Método" },
+  { href: "/#sobre", label: "A agência" },
+  { href: "/blog", label: "Conteúdo" },
+  { href: "/#contato", label: "Contato" },
+];
 
-  const navLinks = [
-    { href: "/#inicio", label: "Início" },
-    { href: "/#criacao", label: "Criação" },
-    { href: "/#servicos", label: "Serviços" },
-    { href: "/#resultados", label: "Resultados" },
-    { href: "/#videos", label: "Vídeos" },
-    { href: "/#sobre", label: "Sobre" },
-    { href: "/blog", label: "Blog" },
-    { href: "/#contato", label: "Contato" },
-  ];
-
-  const closeMenu = () => setIsMobileMenuOpen(false);
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black shadow-lg">
-      <div className="container mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between gap-4">
-        <a href="/#inicio" onClick={closeMenu} className="flex items-center shrink-0" aria-label="S.Alfa MKT - início">
-          <img src={logoAlfa} alt="S.Alfa MKT" className="h-11 sm:h-12 w-auto max-w-[190px] object-contain" />
+    <header className="sa-header">
+      <div className="sa-header-inner">
+        <a href="/#inicio" className="sa-brand" aria-label="S.Alfa MKT — início" onClick={close}>
+          <img src={logoAlfa} alt="S.Alfa MKT" />
         </a>
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-3 xl:gap-5">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="whitespace-nowrap text-[12px] xl:text-[13px] font-semibold text-foreground hover:text-primary transition-colors">{link.label}</a>
-          ))}
+        <nav className="sa-nav" aria-label="Navegação principal">
+          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
-        <a href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" className="hidden lg:block shrink-0">
-          <Button variant="hero" size="default">Fale Conosco</Button>
+        <a className="sa-header-cta" href="https://wa.me/5561992380077?text=Olá! Quero conversar sobre comunicação e marketing para minha empresa." target="_blank" rel="noopener noreferrer">
+          Fale com a equipe <ArrowUpRight size={16} />
         </a>
-        <button type="button" className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-foreground hover:bg-secondary transition-colors" onClick={() => setIsMobileMenuOpen((open) => !open)} aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation">
-          {isMobileMenuOpen ? <X size={23} /> : <Menu size={23} />}
+        <button className="sa-menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="sa-mobile-nav">
+          {open ? <X size={23} /> : <Menu size={23} />}
         </button>
       </div>
-      {isMobileMenuOpen && (
-        <div id="mobile-navigation" className="lg:hidden border-t border-border bg-black max-h-[calc(100dvh-76px)] overflow-y-auto">
-          <nav aria-label="Navegação móvel" className="container mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
-            {navLinks.map((link) => <a key={link.href} href={link.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-foreground hover:bg-secondary hover:text-primary transition-colors">{link.label}</a>)}
-            <a href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="pt-3"><Button variant="hero" className="w-full">Fale Conosco</Button></a>
-          </nav>
-        </div>
-      )}
+      {open && <nav id="sa-mobile-nav" className="sa-mobile-nav" aria-label="Navegação móvel">
+        {links.map((link) => <a key={link.href} href={link.href} onClick={close}>{link.label}</a>)}
+        <a className="sa-mobile-cta" href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" onClick={close}>Fale com a equipe <ArrowUpRight size={16} /></a>
+      </nav>}
     </header>
   );
-};
-
-export default Header;
+}
