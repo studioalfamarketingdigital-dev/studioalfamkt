@@ -11,26 +11,26 @@ const Hero = () => (
         <div className="min-w-0">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
             <Sparkles className="h-4 w-4 text-primary" />
-            <span className="text-[11px] font-extrabold uppercase tracking-[.16em] text-foreground/85 sm:text-xs">Comunicação, marketing e publicidade 360°</span>
+            <span className="text-[11px] font-extrabold uppercase tracking-[.16em] text-foreground/85 sm:text-xs">Agência de publicidade · Comunicação 360°</span>
           </div>
           <h1 className="max-w-3xl text-[2.65rem] font-black leading-[.99] tracking-[-.055em] text-foreground sm:text-6xl lg:text-[4.45rem] xl:text-[5rem]">
-            Sua marca precisa de <span className="text-gradient">movimento.</span><br />
-            Seu negócio, de <span className="text-primary">resultado.</span>
+            Ideias que <span className="text-gradient">chamam atenção.</span><br />
+            Estratégia que gera <span className="text-primary">movimento.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Somos um hub completo de comunicação, marketing e publicidade: reunimos estratégia, criação, mídia, audiovisual e tecnologia para conectar sua marca às pessoas certas, no Brasil e em outros mercados.
+            Somos a Studio Alfa: agência de publicidade e comunicação integrada. Criamos campanhas, filmes comerciais, conteúdo, mídia e experiências digitais para aproximar marcas, pessoas e oportunidades.
           </p>
           <div className="mt-7 inline-flex max-w-xl flex-col rounded-2xl border border-primary/35 bg-primary/[.08] px-5 py-4 sm:flex-row sm:items-center sm:gap-4"><p className="text-3xl font-black tracking-tight text-white sm:text-4xl">+R$ 10 milhões</p><p className="max-w-xs text-xs font-bold uppercase leading-relaxed tracking-[.12em] text-white/75 sm:text-sm">em faturamento gerado para nossos clientes</p></div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href="https://wa.me/5561992380077?text=Olá! Quero um diagnóstico estratégico para minha empresa." target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button variant="hero" size="lg" className="w-full sm:w-auto">Vamos conversar <ArrowRight className="ml-2" /></Button>
             </a>
-            <a href="#videos" className="w-full sm:w-auto">
-              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto"><Play className="mr-2" /> Conheça nossos vídeos</Button>
+            <a href="#criacao" className="w-full sm:w-auto">
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto"><Play className="mr-2" /> Conheça nossa criação</Button>
             </a>
           </div>
           <div className="mt-10 grid gap-3 border-t border-border pt-6 sm:grid-cols-3">
-            {["Planejamento antes da execução", "Digital conectado ao mundo real", "Acompanhamento e otimização"].map((item) => (
+            {["Campanhas online e offline", "Filmes e produção audiovisual", "Estratégia, mídia e performance"].map((item) => (
               <div key={item} className="flex items-start gap-2 text-xs font-semibold leading-relaxed text-muted-foreground sm:text-sm">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{item}</span>
               </div>
@@ -52,12 +52,12 @@ const Hero = () => (
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/10" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
               <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-white/75">Uma operação. Múltiplas frentes.</p>
-              <p className="mt-2 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl">Ideia boa é ideia que chega ao mercado.</p>
+              <p className="mt-2 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl">Da primeira ideia à campanha no ar.</p>
             </div>
           </div>
           <div className="relative z-20 -mt-4 ml-auto mr-3 w-fit rounded-xl border border-white/10 bg-[#111] px-5 py-4 shadow-2xl sm:absolute sm:-bottom-6 sm:-left-8 sm:ml-0 sm:mr-0">
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-white/75">S.Alfa MKT</p>
-            <p className="mt-1 text-sm font-extrabold text-white">Estratégia + criação + performance</p>
+            <p className="mt-1 text-sm font-extrabold text-white">Publicidade + criação + performance</p>
           </div>
         </div>
       </div>
