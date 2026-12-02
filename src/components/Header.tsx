@@ -8,6 +8,7 @@ const Header = () => {
 
   const navLinks = [
     { href: "/#inicio", label: "Início" },
+    { href: "/#criacao", label: "Criação" },
     { href: "/#servicos", label: "Serviços" },
     { href: "/#resultados", label: "Resultados" },
     { href: "/#videos", label: "Vídeos" },
@@ -24,9 +25,9 @@ const Header = () => {
         <a href="/#inicio" onClick={closeMenu} className="flex items-center shrink-0" aria-label="S.Alfa MKT - início">
           <img src={logoAlfa} alt="S.Alfa MKT" className="h-11 sm:h-12 w-auto max-w-[190px] object-contain" />
         </a>
-        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-3 xl:gap-5">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="whitespace-nowrap text-[13px] xl:text-sm font-semibold text-foreground hover:text-primary transition-colors">{link.label}</a>
+            <a key={link.href} href={link.href} className="whitespace-nowrap text-[12px] xl:text-[13px] font-semibold text-foreground hover:text-primary transition-colors">{link.label}</a>
           ))}
         </nav>
         <a href="https://wa.me/5561992380077" target="_blank" rel="noopener noreferrer" className="hidden lg:block shrink-0">
