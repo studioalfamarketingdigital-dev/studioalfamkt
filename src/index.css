@@ -76,3 +76,91 @@
 ::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary-glow)); }
 @media (max-width: 640px) { section[id] { scroll-margin-top: 5rem; } .container { max-width: 100%; } }
+
+
+/* Painéis criativos da vitrine publicitária */
+.creative-artwork {
+  position: relative;
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 1.25rem;
+  isolation: isolate;
+}
+.creative-artwork::before,
+.creative-artwork::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+.creative-artwork-top,
+.creative-artwork-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  color: rgba(255,255,255,.76);
+}
+.creative-artwork-icon {
+  position: absolute;
+  right: 1.15rem;
+  top: 5.2rem;
+  width: 5rem;
+  height: 5rem;
+  color: rgba(255,255,255,.28);
+}
+.creative-artwork-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 950;
+  line-height: .91;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  color: white;
+}
+.creative-artwork-bottom {
+  border-top: 1px solid rgba(255,255,255,.3);
+  padding-top: .8rem;
+  font-size: .55rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+.creative-card-brand {
+  background: linear-gradient(145deg, #e3232d 0%, #8c0712 62%, #270307 100%);
+}
+.creative-card-brand::before {
+  width: 17rem; height: 17rem; right: -6rem; bottom: 1rem;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 50%;
+  box-shadow: 0 0 0 1.5rem rgba(255,255,255,.06), 0 0 0 3rem rgba(255,255,255,.04);
+}
+.creative-card-film {
+  background: linear-gradient(145deg, #e9e3d8 0%, #b9afa1 48%, #292522 100%);
+}
+.creative-card-film .creative-artwork-top,
+.creative-card-film .creative-artwork-bottom,
+.creative-card-film .creative-artwork-title { color: #171412; }
+.creative-card-film .creative-artwork-icon { color: rgba(0,0,0,.2); }
+.creative-card-film::before {
+  width: 14rem; height: 20rem; right: -3rem; top: 3rem;
+  transform: rotate(24deg); border: 1px solid rgba(0,0,0,.2);
+  background: linear-gradient(90deg, transparent 48%, rgba(0,0,0,.08) 49%, transparent 52%);
+}
+.creative-card-ooh {
+  background: linear-gradient(155deg, #101820 0%, #172d3c 55%, #05090d 100%);
+}
+.creative-card-ooh::before {
+  inset: 5rem 1rem 3rem 2rem; border: 1px solid rgba(255,255,255,.32);
+  transform: skewY(-8deg); box-shadow: 1rem 1rem 0 rgba(227,35,45,.65);
+}
+.creative-card-digital {
+  background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.16), transparent 30%), linear-gradient(145deg, #e3232d, #490b30 75%, #130c18);
+}
+.creative-card-digital::before {
+  width: 15rem; height: 15rem; right: -5rem; top: 5rem;
+  border-radius: 2rem; border: 1px solid rgba(255,255,255,.32);
+  transform: rotate(35deg); box-shadow: 0 0 0 1.5rem rgba(255,255,255,.05), 0 0 0 3rem rgba(255,255,255,.035);
+}

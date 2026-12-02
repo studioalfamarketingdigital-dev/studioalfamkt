@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock3 } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import CreativeShowcase from "@/components/CreativeShowcase";
 import Process from "@/components/Process";
 import Services from "@/components/Services";
 import Videos from "@/components/Videos";
@@ -56,6 +57,7 @@ const Index = () => (
     <Header />
     <main className="bg-[#080808]">
       <Hero />
+      <CreativeShowcase />
       <Process />
       <Services />
       <Videos />
