@@ -1,76 +1,89 @@
+import { ArrowRight, ArrowUpRight, Clapperboard, Compass, Layers3, Megaphone, MonitorPlay, TrendingUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Clock3 } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import CreativeShowcase from "@/components/CreativeShowcase";
-import Process from "@/components/Process";
-import Services from "@/components/Services";
-import Videos from "@/components/Videos";
-import Results from "@/components/Results";
-import About from "@/components/About";
-import Credentials from "@/components/Credentials";
-import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { articles } from "@/data/blog";
 
-const LatestArticles = () => (
-  <section id="blog" className="bg-[#080808] py-20 sm:py-24">
-    <div className="container mx-auto px-4 sm:px-6">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-2xl">
-          <span className="section-kicker">Blog S.Alfa MKT</span>
-          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
-            Conteúdo que transforma <span className="text-gradient">ideias em movimento.</span>
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-white/60">
-            Estratégia, marketing, publicidade, tecnologia e negócios para ajudar sua empresa a tomar decisões melhores.
-          </p>
-        </div>
-        <Link to="/blog" className="inline-flex shrink-0 items-center gap-2 font-bold text-primary hover:text-white">
-          Ver todos os artigos <ArrowRight size={17} />
-        </Link>
-      </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {articles.slice(0, 3).map((article, index) => (
-          <article key={article.slug} className="flex flex-col rounded-2xl border border-white/10 bg-[#121212] p-6 transition hover:-translate-y-1 hover:border-primary/50">
-            <div className="flex items-center justify-between gap-3 text-xs text-white/50">
-              <span className="rounded-full bg-primary/10 px-3 py-1 font-bold text-primary">{article.category}</span>
-              <span className="inline-flex items-center gap-1"><Clock3 size={13} />{article.readTime}</span>
-            </div>
-            <span className="mt-7 text-xs font-bold uppercase tracking-widest text-white/35">Leitura recomendada {String(index + 1).padStart(2, "0")}</span>
-            <h3 className="mt-3 text-xl font-extrabold leading-snug text-white">{article.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-white/60">{article.description}</p>
-            <Link to={`/blog/${article.slug}`} className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-primary hover:text-white">
-              Ler artigo <ArrowRight size={16} />
-            </Link>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+const solutions = [
+  { n: "01", icon: Compass, title: "Estratégia & marca", text: "Posicionamento, planejamento e direção para sua comunicação ter intenção, consistência e personalidade." },
+  { n: "02", icon: Megaphone, title: "Publicidade & mídia", text: "Campanhas online e offline, planejamento de mídia e presença nos canais que fazem sentido para seu público." },
+  { n: "03", icon: Clapperboard, title: "Filmes & conteúdo", text: "Produção audiovisual, fotografia e conteúdo criativo para apresentar sua marca com força e verdade." },
+  { n: "04", icon: MonitorPlay, title: "Digital & performance", text: "Sites, landing pages, mídia de performance e experiências digitais conectadas à jornada do consumidor." },
+];
+const disciplines = ["Planejamento e estratégia", "Branding e identidade", "Campanhas publicitárias", "Mídia online e offline", "Produção de filmes comerciais", "Conteúdo e redes sociais", "Sites e landing pages", "Performance e otimização"];
 
-const Index = () => (
-  <div className="min-h-screen bg-[#080808] text-white">
+export default function Index() {
+  return <div className="sa-site">
     <Header />
-    <main className="bg-[#080808]">
+    <main>
       <Hero />
-      <CreativeShowcase />
-      <Process />
-      <Services />
-      <Videos />
-      <Results />
-      <About />
-      <Credentials />
-      <LatestArticles />
-      <FAQ />
-      <CTA />
+      <section className="sa-intro-band"><div className="sa-container sa-intro-grid">
+        <p className="sa-overline">STUDIO ALFA · DESDE 2019</p>
+        <p className="sa-intro-statement">Uma agência de comunicação que conecta <strong>ideias, marcas e pessoas</strong> — do planejamento à rua, da tela ao resultado.</p>
+        <a href="#sobre" className="sa-round-link" aria-label="Conheça a S.Alfa"><ArrowUpRight size={23} /></a>
+      </div></section>
+
+      <section id="solucoes" className="sa-section sa-solutions"><div className="sa-container">
+        <div className="sa-section-heading"><div><p className="sa-eyebrow sa-eyebrow-dark"><span /> O que fazemos</p><h2>Comunicação completa.<br /><em>Execução conectada.</em></h2></div>
+          <p>Não começamos pelo formato. Entendemos o momento da empresa, o público e o objetivo para então desenhar a combinação certa de estratégia, criação e canais.</p></div>
+        <div className="sa-solution-grid">{solutions.map(({n,icon:Icon,title,text}) => <article className="sa-solution-card" key={n}>
+          <div className="sa-card-top"><span>{n}</span><Icon size={25} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><a href="#contato" aria-label={`Converse sobre ${title}`}><ArrowUpRight size={19} /></a>
+        </article>)}</div>
+      </div></section>
+
+      <section id="trabalhos" className="sa-work-section"><div className="sa-container">
+        <div className="sa-work-heading"><div><p className="sa-eyebrow"><span /> Frentes de atuação</p><h2>Uma ideia pode<br />ganhar <em>muitas formas.</em></h2></div><p>Uma visão 360º para escolher os pontos de contato certos e manter a mensagem da marca coerente em todos eles.</p></div>
+        <div className="sa-work-grid">
+          <article className="sa-work-card sa-work-brand"><div className="sa-work-meta"><span>01 / MARCA</span><Layers3 size={21} /></div><div><p>Identidade e posicionamento</p><h3>Marcas que<br />deixam marca.</h3></div><span className="sa-work-caption">ESTRATÉGIA · BRANDING · CAMPANHA</span></article>
+          <article className="sa-work-card sa-work-film"><div className="sa-work-meta"><span>02 / AUDIOVISUAL</span><Clapperboard size={21} /></div><div><p>Filmes comerciais e conteúdo</p><h3>Histórias que<br />merecem tela.</h3></div><span className="sa-work-caption">FILMES · FOTOGRAFIA · CONTEÚDO</span></article>
+          <article className="sa-work-card sa-work-media"><div className="sa-work-meta"><span>03 / MÍDIA</span><Megaphone size={21} /></div><div><p>Presença e alcance</p><h3>Sua marca<br />em movimento.</h3></div><span className="sa-work-caption">OOH · DIGITAL · MÍDIA INTEGRADA</span></article>
+          <article className="sa-work-card sa-work-digital"><div className="sa-work-meta"><span>04 / DIGITAL</span><TrendingUp size={21} /></div><div><p>Experiência e performance</p><h3>Ideias que<br />viram ação.</h3></div><span className="sa-work-caption">SITES · PERFORMANCE · CONVERSÃO</span></article>
+        </div>
+      </div></section>
+
+      <section className="sa-disciplines"><div className="sa-container sa-disciplines-grid">
+        <div><p className="sa-eyebrow sa-eyebrow-dark"><span /> Nosso repertório</p><h2>Da primeira conversa<br />à <em>campanha no ar.</em></h2><p className="sa-muted-copy">Uma estrutura multidisciplinar para tirar projetos do papel e manter cada etapa alinhada ao objetivo do negócio.</p><a className="sa-button sa-button-dark" href="#contato">Fale sobre seu projeto <ArrowUpRight size={17} /></a></div>
+        <div className="sa-discipline-list">{disciplines.map((item,index)=><div key={item}><span>0{index+1}</span><strong>{item}</strong><ArrowUpRight size={17}/></div>)}</div>
+      </div></section>
+
+      <section id="metodo" className="sa-method"><div className="sa-container">
+        <div className="sa-method-heading"><p className="sa-eyebrow"><span /> Como trabalhamos</p><h2>Menos fórmula pronta.<br /><em>Mais estratégia aplicada.</em></h2><p>Um processo claro, construído em torno da realidade de cada cliente.</p></div>
+        <div className="sa-steps">
+          <article><span>01</span><h3>Imersão</h3><p>Entendemos negócio, público, cenário e desafios antes de propor qualquer formato.</p></article>
+          <article><span>02</span><h3>Direção</h3><p>Definimos prioridades, mensagem, canais, entregas e indicadores de acompanhamento.</p></article>
+          <article><span>03</span><h3>Criação</h3><p>Transformamos estratégia em conceito, peças, conteúdo e experiências relevantes.</p></article>
+          <article><span>04</span><h3>Movimento</h3><p>Colocamos o plano em prática, acompanhamos os sinais e ajustamos o que for necessário.</p></article>
+        </div>
+      </div></section>
+
+      <section id="sobre" className="sa-about"><div className="sa-container sa-about-grid">
+        <div className="sa-about-mark"><span>S.</span><strong>ALFA</strong><small>MARKETING · PUBLICIDADE</small><i /></div>
+        <div className="sa-about-copy"><p className="sa-eyebrow"><span /> Quem somos</p><h2>Não somos só sobre aparecer. Somos sobre <em>fazer sentido.</em></h2>
+          <p>A Studio Alfa é uma agência de comunicação em constante evolução. Unimos visão estratégica, criatividade e execução para aproximar marcas, pessoas e grandes ideias.</p>
+          <p>Atuamos com comunicação integrada, conectando ações digitais e offline de acordo com a jornada do consumidor. O formato vem depois da estratégia — e cada entrega precisa ter uma razão para existir.</p>
+          <a className="sa-text-link" href="#contato">Vamos construir algo relevante <ArrowUpRight size={17} /></a></div>
+      </div></section>
+
+      <section className="sa-insight"><div className="sa-container sa-insight-inner">
+        <div><p className="sa-eyebrow"><span /> Ponto de vista</p><h2>O consumidor não vê canais separados. Ele vê <em>uma marca.</em></h2></div>
+        <p>Por isso, conectamos mensagem, experiência e presença em cada ponto de contato — para que a comunicação trabalhe como um sistema, não como ações isoladas.</p>
+      </div></section>
+
+      <section className="sa-blog"><div className="sa-container">
+        <div className="sa-section-heading"><div><p className="sa-eyebrow sa-eyebrow-dark"><span /> Ideias em pauta</p><h2>Conteúdo para<br /><em>pensar adiante.</em></h2></div><Link className="sa-text-link sa-dark-link" to="/blog">Ver todos os artigos <ArrowRight size={17} /></Link></div>
+        <div className="sa-blog-grid">{articles.slice(0,3).map((article,index)=><article key={article.slug} className="sa-blog-card">
+          <span>0{index+1} / {article.category}</span><h3>{article.title}</h3><p>{article.description}</p><Link to={`/blog/${article.slug}`}>Ler artigo <ArrowUpRight size={16}/></Link>
+        </article>)}</div>
+      </div></section>
+
+      <section className="sa-final-cta"><div className="sa-container sa-final-inner">
+        <div><p className="sa-eyebrow"><span /> O próximo passo começa aqui</p><h2>Sua marca tem algo a dizer.<br /><em>Vamos fazer chegar mais longe.</em></h2></div>
+        <a className="sa-button sa-button-red" href="https://wa.me/5561992380077?text=Olá! Quero conversar sobre um projeto para minha empresa." target="_blank" rel="noopener noreferrer">Iniciar conversa <ArrowUpRight size={18}/></a>
+      </div></section>
       <Contact />
     </main>
     <Footer />
-  </div>
-);
-
-export default Index;
+  </div>;
+}
