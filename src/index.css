@@ -164,3 +164,19 @@
   border-radius: 2rem; border: 1px solid rgba(255,255,255,.32);
   transform: rotate(35deg); box-shadow: 0 0 0 1.5rem rgba(255,255,255,.05), 0 0 0 3rem rgba(255,255,255,.035);
 }
+
+.sa-footer { padding: 65px 0 22px; background: #070707; border-top: 1px solid #2b2021; }
+.sa-footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 55px; padding-bottom: 55px; }
+.sa-footer-brand img { width: 155px; height: 50px; object-fit: contain; object-position: left center; }
+.sa-footer-brand p { max-width: 310px; margin-top: 20px; color: #9e9892; font-size: 12px; line-height: 1.8; }
+.sa-footer-social { display: flex; gap: 9px; margin-top: 22px; }
+.sa-footer-social a { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #38302e; color: #e5dfda; transition: .2s; }
+.sa-footer-social a:hover { background: var(--sa-red); border-color: var(--sa-red); }
+.sa-footer-main h4 { margin: 6px 0 20px; color: white; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.sa-footer-main > div:not(:first-child) { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.sa-footer-main > div:not(:first-child) a,.sa-footer-main > div:not(:first-child) span { display: inline-flex; align-items: center; gap: 5px; color: #9e9892; font-size: 11px; transition: color .2s; }
+.sa-footer-main > div:not(:first-child) a:hover { color: white; }
+.sa-footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; padding-top: 22px; border-top: 1px solid #262120; color: #77716c; font-size: 10px; }
+.sa-footer-bottom a { color: #d7d0cb; font-weight: 700; }
+@media (max-width: 780px) { .sa-footer { padding-top: 50px; }.sa-footer-main { grid-template-columns: repeat(2,1fr); gap: 35px 22px; }.sa-footer-brand { grid-column: 1 / -1; }.sa-footer-bottom { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 420px) { .sa-footer-main { grid-template-columns: 1fr 1fr; }.sa-footer-main > div:nth-child(3) { grid-column: 1 / -1; } }
