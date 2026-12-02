@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import logoAlfa from "@/assets/logo-alfa.png";
 import { articles } from "@/data/blog";
 
 const solutions = [
@@ -59,7 +60,7 @@ export default function Index() {
       </div></section>
 
       <section id="sobre" className="sa-about"><div className="sa-container sa-about-grid">
-        <div className="sa-about-mark"><span>S.</span><strong>ALFA</strong><small>MARKETING · PUBLICIDADE</small><i /></div>
+        <div className="sa-about-mark"><img src={logoAlfa} alt="Identidade visual oficial da S.Alfa MKT" /><i /></div>
         <div className="sa-about-copy"><p className="sa-eyebrow"><span /> Quem somos</p><h2>Não somos só sobre aparecer. Somos sobre <em>fazer sentido.</em></h2>
           <p>A Studio Alfa é uma agência de comunicação em constante evolução. Unimos visão estratégica, criatividade e execução para aproximar marcas, pessoas e grandes ideias.</p>
           <p>Atuamos com comunicação integrada, conectando ações digitais e offline de acordo com a jornada do consumidor. O formato vem depois da estratégia — e cada entrega precisa ter uma razão para existir.</p>
